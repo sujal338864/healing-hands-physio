@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Healing Hands By Dr. Poonam | Home Visit Physiotherapy in Vadodara</title>
+  <meta name="description" content="Expert physiotherapy care at your home in Vadodara, Gujarat. Home visits only for back and neck pain, joint pain, sports injuries, post-surgery and elderly care.">
+
+  <!-- Open Graph Metadata for Instagram & Social Sharing -->
+  <meta property="og:title" content="Healing Hands By Dr. Poonam — Home Visit Physiotherapy in Vadodara">
+  <meta property="og:description" content="Request a home-visit physiotherapy appointment in Vadodara, Gujarat. Simple WhatsApp enquiry.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/hero-physio.svg">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#book">Skip to Appointment Form</a>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="PhysioCare Home">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span class="brand-text">
+          <strong id="brand-name">Healing Hands By Dr. Poonam</strong>
+          <small id="brand-tagline">Home Visits Only • Vadodara</small>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#book" class="nav-link nav-cta">Book a Visit</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content fade-in">
+          <span class="pill-badge" id="hero-badge">Home Visits Only • Vadodara, Gujarat</span>
+          <h1>Expert Physiotherapy Care at Your Home</h1>
+          <p class="hero-subtitle">
+            Get professional physiotherapy care in the comfort of your home. Request a home visit and let us help you take the next step towards better movement and recovery.
+          </p>
+          <div class="hero-actions">
+            <a href="#book" class="btn btn-primary">Book a Home Visit</a>
+            <a
+              href="#contact"
+              id="hero-whatsapp-btn"
+              class="btn btn-secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Chat on WhatsApp
+            </a>
+          </div>
+          <p class="hero-note">
+            No clinic travel required • Personalized 1-on-1 home sessions across Vadodara
+          </p>
+        </div>
+
+        <div class="hero-media fade-in">
+          <img
+            src="assets/hero-physio.svg"
+            alt="Home visit physiotherapy care illustration"
+            width="640"
+            height="480"
+            loading="eager"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section section-tinted">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">What We Help With</span>
+          <h2>Home Physiotherapy Services</h2>
+          <p>
+            Focused, evidence-informed physiotherapy support delivered at your home in Vadodara.
+          </p>
+        </div>
+
+        <div id="services-grid" class="services-grid" aria-live="polite"></div>
+
+        <div class="areas-box">
+          <h3>Service Areas in Vadodara</h3>
+          <p>Home visits are available across Vadodara, including:</p>
+          <ul id="service-areas-list" class="areas-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- About the Physiotherapist -->
+    <section id="about" class="section">
+      <div class="container about-grid">
+        <div class="about-photo-wrap">
+          <img
+            id="therapist-photo"
+            src="assets/therapist-placeholder.svg"
+            alt="Physiotherapist profile photograph"
+            width="400"
+            height="440"
+            loading="lazy"
+          >
+        </div>
+
+        <div class="about-content">
+          <span class="section-eyebrow">About the Physiotherapist</span>
+          <h2 id="therapist-name">[Dr. Full Name, PT]</h2>
+          <p id="therapist-bio" class="about-bio"></p>
+
+          <dl class="credentials-list">
+            <div class="credential-item">
+              <dt>Qualification</dt>
+              <dd id="therapist-qualification">[BPT / MPT]</dd>
+            </div>
+            <div class="credential-item">
+              <dt>Specialization</dt>
+              <dd id="therapist-specialization">[Specialization]</dd>
+            </div>
+            <div class="credential-item">
+              <dt>Professional Experience</dt>
+              <dd id="therapist-experience">[Experience]</dd>
+            </div>
+            <div class="credential-item">
+              <dt>Service Mode</dt>
+              <dd>Home Visits Only — Vadodara, Gujarat</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Appointment Enquiry Form -->
+    <section id="book" class="section section-tinted">
+      <div class="container form-section-wrap">
+        <div class="section-header">
+          <span class="section-eyebrow">Simple WhatsApp Enquiry</span>
+          <h2>Request a Home Visit</h2>
+          <p>
+            Share your details below. This submits an appointment enquiry via WhatsApp—we will reply to discuss and confirm a suitable time.
+          </p>
+        </div>
+
+        <form id="enquiry-form" class="enquiry-card" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="fullName">Full Name <span class="req" aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                autocomplete="name"
+                placeholder="e.g., Rajesh Patel"
+                required
+              >
+              <span class="error-msg" id="fullName-error" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="mobileNumber">Mobile Number <span class="req" aria-hidden="true">*</span></label>
+              <input
+                type="tel"
+                id="mobileNumber"
+                name="mobileNumber"
+                inputmode="numeric"
+                autocomplete="tel"
+                placeholder="e.g., 9876543210"
+                required
+              >
+              <span class="field-hint">10-digit Indian mobile number</span>
+              <span class="error-msg" id="mobileNumber-error" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="homeAddress">Home Address / Area in Vadodara <span class="req" aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="homeAddress"
+              name="homeAddress"
+              autocomplete="street-address"
+              placeholder="e.g., House/Flat No., Society, Alkapuri, Vadodara"
+              required
+            >
+            <span class="error-msg" id="homeAddress-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="problemSelect">What problem are you experiencing? <span class="req" aria-hidden="true">*</span></label>
+            <select id="problemSelect" name="problemSelect" required>
+              <option value="">-- Select a problem --</option>
+              <option value="Back and Neck Pain">Back and Neck Pain</option>
+              <option value="Joint Pain Management">Joint Pain Management (Knee / Shoulder / Hip)</option>
+              <option value="Sports Injury Rehabilitation">Sports Injury Rehabilitation</option>
+              <option value="Post-Surgery Rehabilitation">Post-Surgery Rehabilitation</option>
+              <option value="Elderly Physiotherapy Care">Elderly Physiotherapy Care</option>
+              <option value="Home-Based Rehabilitation">Home-Based Rehabilitation</option>
+              <option value="Other">Other</option>
+            </select>
+            <span class="error-msg" id="problemSelect-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="problemDetails">Brief Description of Problem (Optional)</label>
+            <textarea
+              id="problemDetails"
+              name="problemDetails"
+              rows="2"
+              placeholder="e.g., Lower back pain for 2 weeks, difficulty bending"
+            ></textarea>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="preferredDate">Preferred Appointment Date <span class="req" aria-hidden="true">*</span></label>
+              <input
+                type="date"
+                id="preferredDate"
+                name="preferredDate"
+                required
+              >
+              <span class="error-msg" id="preferredDate-error" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="preferredTime">Preferred Time <span class="req" aria-hidden="true">*</span></label>
+              <select id="preferredTime" name="preferredTime" required>
+                <option value="Morning">Morning (8:00 AM – 12:00 PM)</option>
+                <option value="Afternoon">Afternoon (12:00 PM – 4:00 PM)</option>
+                <option value="Evening">Evening (4:00 PM – 8:00 PM)</option>
+              </select>
+              <span class="error-msg" id="preferredTime-error" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="additionalInfo">Additional Information (Optional)</label>
+            <textarea
+              id="additionalInfo"
+              name="additionalInfo"
+              rows="2"
+              placeholder="Any doctor's note, mobility support needed, or landmark"
+            ></textarea>
+          </div>
+
+          <p class="privacy-note">
+            <strong>Privacy Note:</strong> Your information is not stored on any database. It is used solely to prepare your WhatsApp message so we can respond to your home-visit appointment enquiry.
+          </p>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            Submit Appointment Request on WhatsApp
+          </button>
+
+          <div id="form-status" class="form-status" hidden role="status" aria-live="polite">
+            <p class="status-title">WhatsApp Enquiry Prepared</p>
+            <p class="status-text">
+              Your appointment is <strong>not automatically booked</strong> yet. Please press <strong>Send</strong> in WhatsApp to deliver your enquiry to the physiotherapist.
+            </p>
+            <a
+              id="manual-whatsapp-link"
+              href="#book"
+              class="btn btn-secondary btn-small"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open WhatsApp Message
+            </a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact" class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3 id="footer-therapist-name">[Dr. Full Name, PT]</h3>
+        <p>Home Visit Physiotherapy Service (Home Visits Only)</p>
+        <p id="footer-location">Service Location: Vadodara, Gujarat, India</p>
+      </div>
+
+      <div>
+        <h4>WhatsApp Contact</h4>
+        <p>
+          <a
+            id="footer-whatsapp-link"
+            href="#contact"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Chat on WhatsApp
+          </a>
+        </p>
+        <p class="footer-privacy">
+          <strong>Privacy:</strong> Submitted enquiry details are sent directly by you via WhatsApp solely to respond to your appointment request.
+        </p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="footer-year"></span> <span id="footer-brand">Healing Hands By Dr. Poonam</span>. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Contact Button -->
+  <a
+    id="floating-whatsapp-btn"
+    href="#contact"
+    class="floating-whatsapp"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Need Help? Contact Us on WhatsApp"
+  >
+    <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true" fill="currentColor">
+      <path d="M16.01 3C8.84 3 3 8.84 3 16.01c0 2.3.6 4.54 1.75 6.52L3 29l6.65-1.74a12.95 12.95 0 0 0 6.36 1.65h.01c7.17 0 13-5.84 13-13.01C29.02 8.84 23.18 3 16.01 3zm7.56 18.43c-.32.9-1.85 1.72-2.57 1.83-.66.1-1.5.14-2.42-.15-.56-.18-1.28-.42-2.2-.82-3.87-1.67-6.4-5.57-6.59-5.83-.19-.26-1.57-2.09-1.57-3.99 0-1.9.99-2.83 1.35-3.22.35-.39.77-.49 1.03-.49.26 0 .51 0 .74.01.24.01.56-.09.87.67.32.77 1.09 2.66 1.18 2.86.1.19.16.42.03.68-.13.26-.19.42-.39.65-.19.23-.41.51-.58.68-.19.19-.39.4-.17.78.23.39 1 1.65 2.15 2.67 1.48 1.32 2.72 1.73 3.11 1.92.39.19.61.16.84-.1.23-.26.97-1.13 1.23-1.52.26-.39.51-.32.87-.19.35.13 2.25 1.06 2.64 1.26.39.19.64.29.74.45.1.16.1.94-.22 1.84z"/>
+    </svg>
+    <span>Need Help? Contact Us</span>
+  </a>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
