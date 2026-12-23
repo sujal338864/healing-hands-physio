@@ -265,6 +265,44 @@
             ></textarea>
           </div>
 
+          <div class="payment-box" id="payment-box">
+            <div class="payment-header">
+              <div>
+                <span class="payment-badge">Anti-Spam Consultation Fee</span>
+                <h3>Pay <span id="payment-amount">₹200</span> via UPI</h3>
+              </div>
+            </div>
+            <p class="payment-desc">
+              To prevent fake or spam requests, please pay the <strong id="payment-amount-inline">₹200</strong> consultation fee via UPI and enter your Transaction / UTR ID below.
+            </p>
+            <div class="payment-upi-row">
+              <div class="upi-id-chip">
+                <span>UPI ID:</span>
+                <strong id="upi-id-text"></strong>
+              </div>
+              <button type="button" class="btn btn-secondary btn-small" id="copy-upi-btn">
+                Copy UPI ID
+              </button>
+              <a href="#book" class="btn btn-primary btn-small" id="pay-upi-link">
+                Pay ₹200 in UPI App
+              </a>
+            </div>
+            <div class="form-group payment-utr-group">
+              <label for="utrNumber">UPI Transaction / UTR Reference ID <span class="req" aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="utrNumber"
+                name="utrNumber"
+                inputmode="numeric"
+                autocomplete="off"
+                placeholder="e.g., 412345678901 (12-digit UTR)"
+                required
+              >
+              <span class="field-hint">Find the 12-digit UTR / UPI Ref No. in GPay, PhonePe, or Paytm after payment.</span>
+              <span class="error-msg" id="utrNumber-error" role="alert"></span>
+            </div>
+          </div>
+
           <p class="privacy-note">
             <strong>Privacy Note:</strong> Your information is not stored on any database. It is used solely to prepare your WhatsApp message so we can respond to your home-visit appointment enquiry.
           </p>

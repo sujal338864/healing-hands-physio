@@ -74,4 +74,12 @@ const SITE_CONFIG = {
 
   defaultHelpMessage:
     "Hello, I have a question about physiotherapy home visits in Vadodara.",
+
+  bookingPayment: {
+    enabled: true,
+    amountInr: 200,
+    upiId: "9316893439@ptsbi",
+    payeeName: "Healing Hands By Dr. Poonam",
+    note: "Physiotherapy Home Visit Consultation",
+  },
 };
