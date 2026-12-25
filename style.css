@@ -549,60 +549,89 @@ a {
   color: var(--text-muted);
 }
 
-.payment-box {
-  margin: 8px 0 18px;
-  padding: 18px;
-  background: var(--bg-sage-tint);
-  border: 1.5px solid var(--green-accent);
+.license-action-wrap {
+  margin-top: 8px;
+}
+
+.gallery-empty-card {
+  background: #ffffff;
+  border: 1.5px dashed var(--border-sage);
   border-radius: var(--radius-md);
-}
-
-.payment-badge {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--green-primary);
-  background: var(--bg-sage-soft);
-  padding: 4px 10px;
-  border-radius: 999px;
-  margin-bottom: 6px;
-}
-
-.payment-box h3 {
-  margin: 0 0 6px;
-  font-size: 1.15rem;
-  color: var(--text-dark);
-}
-
-.payment-desc {
-  margin: 0 0 14px;
-  font-size: 0.92rem;
+  padding: 36px 20px;
+  text-align: center;
   color: var(--text-muted);
 }
 
-.payment-upi-row {
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(22, 38, 30, 0.55);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+}
+
+.modal-header {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+  gap: 12px;
   margin-bottom: 16px;
 }
 
-.upi-id-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: #ffffff;
-  border: 1px solid var(--border-sage);
-  border-radius: var(--radius-sm);
-  padding: 8px 12px;
-  font-size: 0.92rem;
+.modal-header h3 {
+  margin: 0;
+  font-size: 1.15rem;
 }
 
-.payment-utr-group {
-  margin-bottom: 0;
+.modal-close {
+  background: var(--bg-sage-tint);
+  border: 1px solid var(--border-sage);
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--text-dark);
+}
+
+.modal-details {
+  margin: 0 0 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.modal-details div {
+  background: var(--bg-sage-tint);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+}
+
+.modal-details dt {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--green-accent);
+}
+
+.modal-details dd {
+  margin: 2px 0 0;
+  font-weight: 600;
 }
 
 .form-status {

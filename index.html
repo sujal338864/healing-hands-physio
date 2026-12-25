@@ -45,6 +45,7 @@
       <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
         <a href="#home" class="nav-link">Home</a>
         <a href="#services" class="nav-link">Services</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
         <a href="#book" class="nav-link nav-cta">Book a Visit</a>
         <a href="#contact" class="nav-link">Contact</a>
       </nav>
@@ -137,11 +138,26 @@
             </div>
             <div class="credential-item">
               <dt>Specialization</dt>
-              <dd id="therapist-specialization">[Specialization]</dd>
+              <dd id="therapist-specialization">ORTHO-SPORTS &amp; COMT</dd>
+            </div>
+            <div class="credential-item">
+              <dt>Certifications</dt>
+              <dd id="therapist-certifications">Cupping Therapy, Dry Needling, Kinesio Taping</dd>
             </div>
             <div class="credential-item">
               <dt>Professional Experience</dt>
-              <dd id="therapist-experience">[Experience]</dd>
+              <dd id="therapist-experience">4+ Years (500+ Patients Treated)</dd>
+            </div>
+            <div class="credential-item">
+              <dt>Licensed Physiotherapist</dt>
+              <dd>
+                <span id="therapist-license-summary">Registered — Gujarat State Council for Physiotherapy (Reg. No: GPC-17597)</span>
+                <div class="license-action-wrap">
+                  <button type="button" class="btn btn-secondary btn-small" id="view-license-btn">
+                    Tap to View License
+                  </button>
+                </div>
+              </dd>
             </div>
             <div class="credential-item">
               <dt>Service Mode</dt>
@@ -152,8 +168,22 @@
       </div>
     </section>
 
+    <!-- Image Gallery Section (Empty Placeholder) -->
+    <section id="gallery" class="section section-tinted">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Image Gallery</span>
+          <h2>Clinic &amp; Certification Gallery</h2>
+          <p>Session highlights and uploaded certificates will appear here.</p>
+        </div>
+        <div id="gallery-grid" class="gallery-empty-card">
+          <p>Gallery photos will be added soon.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- Appointment Enquiry Form -->
-    <section id="book" class="section section-tinted">
+    <section id="book" class="section">
       <div class="container form-section-wrap">
         <div class="section-header">
           <span class="section-eyebrow">Simple WhatsApp Enquiry</span>
@@ -212,11 +242,14 @@
             <select id="problemSelect" name="problemSelect" required>
               <option value="">-- Select a problem --</option>
               <option value="Back and Neck Pain">Back and Neck Pain</option>
-              <option value="Joint Pain Management">Joint Pain Management (Knee / Shoulder / Hip)</option>
+              <option value="Post-Surgery Rehabilitation (Total Knee / Hip Replacement)">Post-Surgery Rehabilitation (Total Knee / Hip Replacement)</option>
               <option value="Sports Injury Rehabilitation">Sports Injury Rehabilitation</option>
-              <option value="Post-Surgery Rehabilitation">Post-Surgery Rehabilitation</option>
+              <option value="Advance Therapies (Dry Needling, Cupping, Kinesio Taping)">Advance Therapies (Dry Needling, Cupping, Kinesio Taping)</option>
+              <option value="Cupping Therapy">Cupping Therapy</option>
+              <option value="Neuro Rehabilitation (Stroke, Paralysis, Balance, Facial Palsy, Parkinson's)">Neuro Rehabilitation (Stroke, Paralysis, Balance, Facial Palsy, Parkinson's)</option>
+              <option value="Cardio Rehabilitation">Cardio Rehabilitation</option>
+              <option value="Women's Health Physiotherapy (Pre-Natal & Post-Natal)">Women's Health Physiotherapy (Pre-Natal &amp; Post-Natal)</option>
               <option value="Elderly Physiotherapy Care">Elderly Physiotherapy Care</option>
-              <option value="Home-Based Rehabilitation">Home-Based Rehabilitation</option>
               <option value="Other">Other</option>
             </select>
             <span class="error-msg" id="problemSelect-error" role="alert"></span>
@@ -251,6 +284,7 @@
                 <option value="Afternoon">Afternoon (12:00 PM – 4:00 PM)</option>
                 <option value="Evening">Evening (4:00 PM – 8:00 PM)</option>
               </select>
+              <span class="field-hint">Note: Your selected time is only a preferred idea—confirmed timing will be discussed and finalized based on my schedule.</span>
               <span class="error-msg" id="preferredTime-error" role="alert"></span>
             </div>
           </div>
@@ -263,44 +297,6 @@
               rows="2"
               placeholder="Any doctor's note, mobility support needed, or landmark"
             ></textarea>
-          </div>
-
-          <div class="payment-box" id="payment-box">
-            <div class="payment-header">
-              <div>
-                <span class="payment-badge">Anti-Spam Consultation Fee</span>
-                <h3>Pay <span id="payment-amount">₹200</span> via UPI</h3>
-              </div>
-            </div>
-            <p class="payment-desc">
-              To prevent fake or spam requests, please pay the <strong id="payment-amount-inline">₹200</strong> consultation fee via UPI and enter your Transaction / UTR ID below.
-            </p>
-            <div class="payment-upi-row">
-              <div class="upi-id-chip">
-                <span>UPI ID:</span>
-                <strong id="upi-id-text"></strong>
-              </div>
-              <button type="button" class="btn btn-secondary btn-small" id="copy-upi-btn">
-                Copy UPI ID
-              </button>
-              <a href="#book" class="btn btn-primary btn-small" id="pay-upi-link">
-                Pay ₹200 in UPI App
-              </a>
-            </div>
-            <div class="form-group payment-utr-group">
-              <label for="utrNumber">UPI Transaction / UTR Reference ID <span class="req" aria-hidden="true">*</span></label>
-              <input
-                type="text"
-                id="utrNumber"
-                name="utrNumber"
-                inputmode="numeric"
-                autocomplete="off"
-                placeholder="e.g., 412345678901 (12-digit UTR)"
-                required
-              >
-              <span class="field-hint">Find the 12-digit UTR / UPI Ref No. in GPay, PhonePe, or Paytm after payment.</span>
-              <span class="error-msg" id="utrNumber-error" role="alert"></span>
-            </div>
           </div>
 
           <p class="privacy-note">
@@ -362,6 +358,43 @@
       <p>&copy; <span id="footer-year"></span> <span id="footer-brand">Healing Hands By Dr. Poonam</span>. All rights reserved.</p>
     </div>
   </footer>
+
+  <!-- License Verification Modal (hidden until user taps to view) -->
+  <div id="license-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="license-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="license-modal-title">Licensed Physiotherapist Verification</h3>
+        <button type="button" class="modal-close" id="close-license-modal" aria-label="Close license modal">&times;</button>
+      </div>
+      <dl class="modal-details">
+        <div>
+          <dt>Council</dt>
+          <dd id="modal-council"></dd>
+        </div>
+        <div>
+          <dt>Registration No.</dt>
+          <dd id="modal-reg-no"></dd>
+        </div>
+        <div>
+          <dt>Registration Date</dt>
+          <dd id="modal-reg-date"></dd>
+        </div>
+        <div>
+          <dt>Valid Up To</dt>
+          <dd id="modal-valid-until"></dd>
+        </div>
+      </dl>
+      <a
+        id="modal-license-doc"
+        href="assets/gscp-registration-certificate.pdf"
+        class="btn btn-primary btn-full"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Open Official Registration Certificate
+      </a>
+    </div>
+  </div>
 
   <!-- Floating WhatsApp Contact Button -->
   <a

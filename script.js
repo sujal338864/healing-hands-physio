@@ -33,7 +33,9 @@
     const bioEl = document.getElementById("therapist-bio");
     const qualEl = document.getElementById("therapist-qualification");
     const specEl = document.getElementById("therapist-specialization");
+    const certEl = document.getElementById("therapist-certifications");
     const expEl = document.getElementById("therapist-experience");
+    const licSummaryEl = document.getElementById("therapist-license-summary");
     const footerNameEl = document.getElementById("footer-therapist-name");
 
     if (photoEl) photoEl.src = physio.photoPath;
@@ -41,8 +43,25 @@
     if (bioEl) bioEl.textContent = physio.bio;
     if (qualEl) qualEl.textContent = physio.qualification;
     if (specEl) specEl.textContent = physio.specialization;
+    if (certEl) certEl.textContent = physio.certifications;
     if (expEl) expEl.textContent = physio.experience;
+    if (licSummaryEl && physio.license) licSummaryEl.textContent = physio.license.summary;
     if (footerNameEl) footerNameEl.textContent = physio.name;
+
+    // License modal population
+    if (physio.license) {
+      const councilEl = document.getElementById("modal-council");
+      const regNoEl = document.getElementById("modal-reg-no");
+      const regDateEl = document.getElementById("modal-reg-date");
+      const validUntilEl = document.getElementById("modal-valid-until");
+      const docLinkEl = document.getElementById("modal-license-doc");
+
+      if (councilEl) councilEl.textContent = physio.license.council;
+      if (regNoEl) regNoEl.textContent = physio.license.registrationNo;
+      if (regDateEl) regDateEl.textContent = physio.license.registrationDate;
+      if (validUntilEl) validUntilEl.textContent = physio.license.validUntil;
+      if (docLinkEl) docLinkEl.href = physio.license.documentPath;
+    }
 
     // Services cards
     const servicesGrid = document.getElementById("services-grid");
@@ -93,44 +112,31 @@
       footerWaLink.href = helpUrl;
       footerWaLink.textContent = `WhatsApp: ${SITE_CONFIG.displayPhone}`;
     }
+  }
 
-    // Populate UPI payment box from central config
-    const pay = SITE_CONFIG.bookingPayment;
-    if (pay && pay.enabled) {
-      const amountText = `₹${pay.amountInr}`;
-      const payAmountEl = document.getElementById("payment-amount");
-      const payAmountInlineEl = document.getElementById("payment-amount-inline");
-      const upiIdEl = document.getElementById("upi-id-text");
-      const payUpiLink = document.getElementById("pay-upi-link");
-      const copyUpiBtn = document.getElementById("copy-upi-btn");
+  // License verification modal (tap to open)
+  function setupLicenseModal() {
+    const openBtn = document.getElementById("view-license-btn");
+    const modal = document.getElementById("license-modal");
+    const closeBtn = document.getElementById("close-license-modal");
+    if (!openBtn || !modal || !closeBtn) return;
 
-      if (payAmountEl) payAmountEl.textContent = amountText;
-      if (payAmountInlineEl) payAmountInlineEl.textContent = amountText;
-      if (upiIdEl) upiIdEl.textContent = pay.upiId;
-      if (payUpiLink) {
-        const upiParams = new URLSearchParams({
-          pa: pay.upiId,
-          pn: pay.payeeName,
-          am: String(pay.amountInr),
-          cu: "INR",
-          tn: pay.note,
-        });
-        payUpiLink.href = `upi://pay?${upiParams.toString()}`;
-        payUpiLink.textContent = `Pay ${amountText} in UPI App`;
+    openBtn.addEventListener("click", () => {
+      modal.hidden = false;
+    });
+    closeBtn.addEventListener("click", () => {
+      modal.hidden = true;
+    });
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) {
+        modal.hidden = true;
       }
-      if (copyUpiBtn) {
-        copyUpiBtn.addEventListener("click", () => {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(pay.upiId).then(() => {
-              copyUpiBtn.textContent = "Copied!";
-              setTimeout(() => {
-                copyUpiBtn.textContent = "Copy UPI ID";
-              }, 2000);
-            });
-          }
-        });
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !modal.hidden) {
+        modal.hidden = true;
       }
-    }
+    });
   }
 
   // Mobile navigation toggle
@@ -215,7 +221,6 @@
     const problemDetailsInput = document.getElementById("problemDetails");
     const timeSelect = document.getElementById("preferredTime");
     const additionalInput = document.getElementById("additionalInfo");
-    const utrInput = document.getElementById("utrNumber");
 
     const fullNameErr = document.getElementById("fullName-error");
     const mobileErr = document.getElementById("mobileNumber-error");
@@ -223,7 +228,6 @@
     const problemErr = document.getElementById("problemSelect-error");
     const dateErr = document.getElementById("preferredDate-error");
     const timeErr = document.getElementById("preferredTime-error");
-    const utrErr = document.getElementById("utrNumber-error");
 
     const statusBox = document.getElementById("form-status");
     const manualWaLink = document.getElementById("manual-whatsapp-link");
@@ -236,7 +240,6 @@
       [problemSelect, problemErr],
       [dateInput, dateErr],
       [timeSelect, timeErr],
-      [utrInput, utrErr],
     ].forEach(([el, errEl]) => {
       if (!el) return;
       el.addEventListener("input", () => setFieldError(el, errEl, ""));
@@ -258,7 +261,6 @@
       const dateVal = dateInput.value;
       const timeVal = timeSelect.value.trim();
       const additionalVal = additionalInput.value.trim();
-      const utrVal = utrInput ? utrInput.value.trim() : "";
 
       if (nameVal.length < 2) {
         setFieldError(fullNameInput, fullNameErr, "Please enter your full name.");
@@ -317,19 +319,6 @@
         setFieldError(timeSelect, timeErr, "");
       }
 
-      if (SITE_CONFIG.bookingPayment && SITE_CONFIG.bookingPayment.enabled) {
-        if (!/^[A-Za-z0-9]{8,24}$/.test(utrVal)) {
-          setFieldError(
-            utrInput,
-            utrErr,
-            `Please pay ₹${SITE_CONFIG.bookingPayment.amountInr} via UPI and enter a valid Transaction / UTR ID.`
-          );
-          firstInvalid = firstInvalid || utrInput;
-        } else {
-          setFieldError(utrInput, utrErr, "");
-        }
-      }
-
       if (firstInvalid) {
         firstInvalid.focus();
         return;
@@ -341,14 +330,6 @@
       const formattedAdditional = additionalVal || "None";
       const normalizedMobile = normalizeIndianMobile(mobileVal);
 
-      const paymentLines =
-        SITE_CONFIG.bookingPayment && SITE_CONFIG.bookingPayment.enabled
-          ? [
-              `Consultation Fee: ₹${SITE_CONFIG.bookingPayment.amountInr}`,
-              `UPI UTR / Ref ID: ${utrVal}`,
-            ]
-          : [];
-
       const whatsappMessage = [
         "Hello, I would like to request a physiotherapy home visit.",
         "",
@@ -359,7 +340,6 @@
         `Preferred Date: ${formatDisplayDate(dateVal)}`,
         `Preferred Time: ${timeVal}`,
         `Additional Information: ${formattedAdditional}`,
-        ...paymentLines,
         "",
         "Please contact me to discuss the appointment.",
         "",
@@ -385,6 +365,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     populateSiteContent();
     setupMobileNav();
+    setupLicenseModal();
     setupEnquiryForm();
   });
 })();
