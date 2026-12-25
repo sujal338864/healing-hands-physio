@@ -19,11 +19,12 @@ const SITE_CONFIG = {
     experience: "4+ Years (500+ Patients Treated)",
     license: {
       summary: "Registered — Gujarat State Council for Physiotherapy (Reg. No: GPC-17597)",
+      practitionerName: "Dr. Poonam Jangbhadur Yadav (P.T.)",
+      qualification: "Bachelor of Physiotherapy",
       council: "Gujarat State Council for Physiotherapy",
       registrationNo: "GPC-17597",
       registrationDate: "19/06/2023",
       validUntil: "31/12/2027",
-      documentPath: "assets/gscp-registration-certificate.pdf",
     },
     photoPath: "assets/poonam.jpg",
     bio: "Providing attentive, one-on-one physiotherapy assessments and guided rehabilitation sessions in the comfort of your home across Vadodara.",
@@ -64,9 +65,9 @@ const SITE_CONFIG = {
         "Gentle balance, gait, and functional mobility sessions tailored for senior comfort and safety at home.",
     },
     {
-      title: "Home-Based Rehabilitation",
+      title: "Fitness Training",
       description:
-        "Personalized one-on-one sessions designed around your daily routine and home environment.",
+        "Guided strength, flexibility, posture, and functional fitness training tailored to your goals and home routine.",
     },
     {
       title: "Advance Therapies",

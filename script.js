@@ -50,17 +50,19 @@
 
     // License modal population
     if (physio.license) {
+      const practitionerEl = document.getElementById("modal-practitioner");
+      const licQualEl = document.getElementById("modal-qualification");
       const councilEl = document.getElementById("modal-council");
       const regNoEl = document.getElementById("modal-reg-no");
       const regDateEl = document.getElementById("modal-reg-date");
       const validUntilEl = document.getElementById("modal-valid-until");
-      const docLinkEl = document.getElementById("modal-license-doc");
 
+      if (practitionerEl) practitionerEl.textContent = physio.license.practitionerName;
+      if (licQualEl) licQualEl.textContent = physio.license.qualification;
       if (councilEl) councilEl.textContent = physio.license.council;
       if (regNoEl) regNoEl.textContent = physio.license.registrationNo;
       if (regDateEl) regDateEl.textContent = physio.license.registrationDate;
       if (validUntilEl) validUntilEl.textContent = physio.license.validUntil;
-      if (docLinkEl) docLinkEl.href = physio.license.documentPath;
     }
 
     // Services cards
