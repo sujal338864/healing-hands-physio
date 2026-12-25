@@ -31,7 +31,7 @@ const SITE_CONFIG = {
 
   serviceLocation: "Vadodara, Gujarat, India",
   serviceAreas: [
-    "Waghodia Road (Home Base)",
+    "Waghodia Road",
     "Ajwa Road",
     "Alkapuri",
     "Akota",
